@@ -1,0 +1,21 @@
+[package]
+name = "neon-dash"
+version = "0.2.0"
+edition = "2021"
+authors = ["Developer"]
+description = "A clean, modular system monitoring dashboard"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+ratatui = "0.28"
+crossterm = "0.28"
+sysinfo = "0.32"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = "0.4"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
